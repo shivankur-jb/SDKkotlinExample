@@ -61,6 +61,8 @@ class FirstFragment : Fragment() {
                     activity,
                     nativeAdContainer,
                     null,
+                    false,
+                    null,
                     {
                         Log.d("FirstFragment", "Native ad loaded")
                         null
@@ -88,19 +90,19 @@ class FirstFragment : Fragment() {
                     1,
                     { reward: RewardedReward? ->
                         Log.d("FirstFragment", "User earned reward: $reward")
-                        if (viewLifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                        if (_binding != null && viewLifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
                             findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
                         }
                     },
                     {
                         Log.d("FirstFragment", "Ad was dismissed")
-                        if (viewLifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                        if (_binding != null && viewLifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
                             findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
                         }
                     },
                     { error: String? ->
                         Log.e("FirstFragment", "Ad failed to show: $error")
-                        if (viewLifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                        if (_binding != null && viewLifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
                             findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
                         }
                     }

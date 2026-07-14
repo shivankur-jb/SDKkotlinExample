@@ -9,7 +9,6 @@ import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
-import com.google.android.gms.ads.initialization.InitializationStatus
 import com.google.android.material.snackbar.Snackbar
 import com.justbaat.ads.sdk.AdSdkManager.initialize
 import com.justbaat.ads.sdk.AdSdkManager.loadAppOpenAd
@@ -27,8 +26,8 @@ class MainActivity : AppCompatActivity() {
 
         initialize(
             this,
-            "sample-test-new",
-            { status: InitializationStatus? ->
+            "sdk-sample-test-new",
+            { status ->
                 Log.d("MainActivity", "SDK Initialized with: $status")
             },
             {
